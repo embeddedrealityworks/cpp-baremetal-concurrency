@@ -12,7 +12,8 @@ project(
 inc = include_directories('include')
 
 concurrency_compile_args = []
-if get_option('simulate_freestanding')
+# Only for bare metal: a native copy (subproject(..., native: true)) keeps the <mutex> policy.
+if get_option('simulate_freestanding') and host_machine.system() == 'baremetal'
     concurrency_compile_args += '-DSIMULATE_FREESTANDING'
 endif
 
