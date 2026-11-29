@@ -25,3 +25,7 @@
 /requirements.txt
 /docs/puppeteer_config.json
 /docs/mermaid.conf
+
+# ignore meson and macOS files
+.DS_Store
+.meson-subproject-wrap-hash.txt
